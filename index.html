@@ -54,8 +54,8 @@ button:disabled{opacity:.35;cursor:default}
 <script>
 const W=2160,H=3840;
 const RSVP='https://event.esol.sa/r/0tXcecrAfLyDHgmjCbm9Z37Glzr4gfIQwl03Qecj';
-// empty slot between «دعوة خاصة» (ink ends y=626) and the card (top y=1056)
-const PX=1080,PY=840,PMAX=1640;
+// empty slot between «دعوة خاصة» (ink ends y=502) and the card (top y=770)
+const PX=1080,PY=636,PMAX=1640;
 const FONT='Thmanyah';
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const nm=document.getElementById('nm'),btn=document.getElementById('send'),msg=document.getElementById('msg');
@@ -85,7 +85,7 @@ function build(n){
   doc.setProperties({title:n,subject:'دعوة خاصة — حفل تكريم الكابتن صالح العريض'});
   doc.addImage(url,'JPEG',0,0,540,960,undefined,'FAST');
   // QR + «لتأكيد حضوركم» area (2160px image = 540pt, 4px per pt)
-  doc.link(40,723,135,125,{url:RSVP});
+  doc.link(40,835,230,100,{url:RSVP});
   const blob=doc.output('blob');
   const fn=fileName(n);
   cache={name:n,file:new File([blob],fn,{type:'application/pdf'})};
@@ -121,7 +121,7 @@ btn.addEventListener('click',async()=>{
 });
 
 Promise.all([
-  new Promise((res,rej)=>{base.onload=res;base.onerror=rej;base.src='base.jpg'}),
+  new Promise((res,rej)=>{base.onload=res;base.onerror=rej;base.src='base.jpg?v=1796650386'}),
   document.fonts.load('700 100px '+FONT,'محمد العتيبي').catch(()=>{})
 ]).then(()=>{
   ready=true;document.getElementById('wait').remove();
